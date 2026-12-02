@@ -20,6 +20,16 @@ flowchart TD
 
 Shiny se encarga del envío de operaciones pendientes; la descarga se realiza mediante HttpClient. No se utiliza una conexión directa a PostgreSQL desde Avalonia.
 
+Antes de programar, consultar [Arquitectura y flujo de autenticación (pasos 1–18)](avalonia-flujo-login.md). Incluye el esquema original de clase, los servicios locales y el intercambio de peticiones HTTP.
+
+| Aplicación | Función | Base de datos |
+|---|---|---|
+| Avalonia (Desktop / Android) | MVVM, CRUD local y sincronización | SQLite |
+| Java / Tomcat (8081) | Login tradicional o Google y emisión del JWT | Oracle |
+| Spring Boot (8082) | API REST y validación del JWT | PostgreSQL |
+
+La credencial de Google identifica al usuario ante el servidor de autenticación. El JWT que genera Java es el que usa Avalonia para acceder a la API REST.
+
 ## 2. Requisitos
 
 | Componente | Tecnología |
@@ -156,6 +166,7 @@ AndroidExample/
 AndroidExample.Android/
     Application.cs
     MainActivity.cs
+    LoginForegroundService.cs
     Properties/AndroidManifest.xml
 AndroidExample.Desktop/
     Program.cs
@@ -507,6 +518,7 @@ public class Application : AvaloniaAndroidApplication<App>
 using Android.App;
 using Android.Content;
 using Android.Content.PM;
+using Android.OS;
 using Shiny;
 
 namespace AndroidExample.Android;
@@ -530,6 +542,14 @@ namespace AndroidExample.Android;
     DataHost = "login")]
 public class MainActivity : ShinyAvaloniaMainActivity
 {
+    protected override void OnCreate(Bundle? savedInstanceState)
+    {
+        base.OnCreate(savedInstanceState);
+
+        // Iniciar el servicio mientras la actividad está visible.
+        StartForegroundService(
+            new Intent(this, typeof(LoginForegroundService)));
+    }
 }
 ~~~
 
@@ -543,6 +563,8 @@ public class MainActivity : ShinyAvaloniaMainActivity
     <!-- Permitir conexiones y consultar el estado de la red -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Mantener el proceso activo durante la autenticación externa -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
     <!-- HTTP permitido únicamente para las pruebas de clase -->
     <application android:usesCleartextTraffic="true"
@@ -550,6 +572,65 @@ public class MainActivity : ShinyAvaloniaMainActivity
                  android:icon="@drawable/Icon" />
 </manifest>
 ~~~
+
+### 10.4. LoginForegroundService.cs (Android)
+
+Al abrir Chrome, Avalonia pasa a segundo plano. En las pruebas de clase, las primeras conexiones TCP funcionaban, pero las posteriores fallaban o agotaban el tiempo de conexión. El acceso directo a Tomcat y adb reverse sí funcionaban. La solución que ha permitido continuar el login es mantener activo el proceso con un servicio Android en primer plano.
+
+El servicio **no abre Chrome, no crea el proxy, no interpreta HTTP ni guarda el JWT**. Ayuda a mantener el proceso disponible mientras Chrome está visible. Task.Run por sí solo no evita las restricciones de segundo plano.
+
+Crear el archivo dentro del proyecto Android (adaptar el namespace a DInos.Android si se trabaja con el proyecto DInos):
+
+~~~csharp
+using Android.App;
+using Android.Content;
+using Android.Content.PM;
+using Android.OS;
+
+namespace AndroidExample.Android;
+
+[Service(Exported = false,
+    ForegroundServiceType = ForegroundService.TypeShortService)]
+public class LoginForegroundService : Service
+{
+    public override IBinder? OnBind(Intent? intent)
+    {
+        return null;
+    }
+
+    public override StartCommandResult OnStartCommand(
+        Intent? intent, StartCommandFlags flags, int startId)
+    {
+        // Canal de la notificación obligatoria del servicio.
+        var canal = new NotificationChannel(
+            "login", "Autenticación", NotificationImportance.Low);
+
+        var manager = (NotificationManager)
+            GetSystemService(NotificationService)!;
+
+        manager.CreateNotificationChannel(canal);
+
+        var notificacion = new Notification.Builder(this, "login")
+            .SetContentTitle("DinoApp")
+            .SetContentText("Autenticación en curso")
+            .SetSmallIcon(global::Android.Resource.Drawable.IcDialogInfo)
+            .Build();
+
+        // Elevar la prioridad del proceso durante el login.
+        StartForeground(100, notificacion);
+
+        // Terminar antes del límite de los shortService de Android.
+        new Handler(Looper.MainLooper!)
+            .PostDelayed(() => StopSelf(startId), 150000);
+
+        System.Console.WriteLine("SERVICIO LOGIN ACTIVO");
+
+        return StartCommandResult.NotSticky;
+    }
+}
+~~~
+
+Este ejemplo utiliza la configuración de Android de clase (API 36). El servicio dura como máximo 150 segundos. En la primera prueba, comprobar el mensaje SERVICIO LOGIN ACTIVO antes de abrir Chrome; si la apertura automática se adelanta, abrir el login manualmente mientras se prueba. La implementación actual lo inicia al arrancar MainActivity; una mejora posterior es iniciarlo solo durante un intento de login y detenerlo al terminar. No es un servicio permanente de sincronización.
 
 ## 11. Servicios remotos
 
@@ -565,13 +646,21 @@ La API debe implementar GET, POST, PUT y DELETE para los dinosaurios según el c
 
 ## 12. Redirección de puertos
 
-Service/ProxyService.cs:
+Chrome utiliza http://localhost:8081/login. localhost es el propio dispositivo, no el servidor Tomcat. El kernel de Android entrega la conexión al socket TCP que escucha en 127.0.0.1:8081. ProxyService abre una **segunda conexión TCP** al servidor remoto y copia los bytes en las dos direcciones.
+
+| Puerto local | Pieza | Destino |
+|---|---|---|
+| 8081 | ProxyLogin | Tomcat |
+| 8082 | ProxyApi | Spring Boot |
+| 7891 | HttpListener | La propia aplicación (no es un proxy) |
+
+Service/ProxyService.cs (versión utilizada tras las pruebas de Android):
 
 ~~~csharp
 using System;
-using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace AndroidExample.Service;
@@ -582,63 +671,91 @@ public class ProxyService
 
     public void Iniciar(int puertoLocal, string ip, int puertoRemoto)
     {
-        // Una instancia por puerto; evitar iniciar dos veces el mismo servicio.
+        // Una instancia por puerto; escuchar únicamente en loopback.
         if (listener != null)
             return;
 
-        // Solo escuchar en el propio dispositivo.
         var servidor = new TcpListener(IPAddress.Loopback, puertoLocal);
         servidor.Start();
         listener = servidor;
 
-        // Escuchar sin bloquear la interfaz.
-        _ = Escuchar(servidor, ip, puertoRemoto);
+        Console.WriteLine($"PROXY INICIADO: {puertoLocal}");
+
+        // No capturar el contexto del hilo de la interfaz de Avalonia.
+        _ = Task.Run(() => Escuchar(servidor, ip, puertoRemoto));
     }
 
-    private async Task Escuchar(TcpListener servidor, string ip, int puerto)
+    private async Task Escuchar(
+        TcpListener servidor, string ip, int puerto)
     {
         try
         {
             while (true)
             {
+                // El kernel entrega la conexión entrante de Chrome o HttpClient.
                 var cliente = await servidor.AcceptTcpClientAsync();
-                // Cada conexión tiene su propio destino TCP.
+                Console.WriteLine("PROXY: Petición recibida");
                 _ = Redirigir(cliente, ip, puerto);
             }
         }
         catch (Exception ex)
         {
-            Debug.WriteLine(ex.Message);
+            Console.WriteLine("ERROR ESCUCHAR: " + ex.Message);
         }
     }
 
-    private async Task Redirigir(TcpClient cliente, string ip, int puerto)
+    private async Task Redirigir(
+        TcpClient cliente, string ip, int puerto)
     {
         using (cliente)
-        using (var destino = new TcpClient())
+        using (var destino = new TcpClient(AddressFamily.InterNetwork))
         {
             try
             {
-                await destino.ConnectAsync(ip, puerto);
+                cliente.NoDelay = true;
+                destino.NoDelay = true;
 
-                var origen = cliente.GetStream();
-                var remoto = destino.GetStream();
+                // Abrir una segunda conexión, esta vez al servidor remoto.
+                using var timeout = new CancellationTokenSource(
+                    TimeSpan.FromSeconds(10));
 
-                // Copiar peticiones y respuestas en ambas direcciones.
-                await Task.WhenAny(
-                    origen.CopyToAsync(remoto),
-                    remoto.CopyToAsync(origen));
+                Console.WriteLine($"PROXY: Conectando a {ip}:{puerto}");
+                await destino.ConnectAsync(
+                    IPAddress.Parse(ip), puerto, timeout.Token);
+                Console.WriteLine("PROXY: CONECTADO");
+
+                // Mantener ambas direcciones hasta que terminen.
+                await Task.WhenAll(
+                    Copiar(cliente, destino),
+                    Copiar(destino, cliente));
             }
             catch (Exception ex)
             {
-                Debug.WriteLine(ex.Message);
+                Console.WriteLine("ERROR PROXY: " + ex);
             }
+        }
+    }
+
+    private async Task Copiar(TcpClient origen, TcpClient destino)
+    {
+        try
+        {
+            // Reenviar bytes, sin interpretar HTML, cookies o JWT.
+            await origen.GetStream().CopyToAsync(destino.GetStream());
+
+            // EOF: cerrar solo la dirección de envío.
+            destino.Client.Shutdown(SocketShutdown.Send);
+        }
+        catch
+        {
+            origen.Close();
+            destino.Close();
+            throw;
         }
     }
 
     public void Detener()
     {
-        // Liberar el puerto local.
         listener?.Stop();
         listener = null;
     }
@@ -648,15 +765,33 @@ public class ProxyService
 En MainViewModel, utilizar dos instancias:
 
 ~~~csharp
+using Avalonia.Controls;
+
+// Dentro de MainViewModel:
 private static readonly ProxyService proxyLogin = new();
 private static readonly ProxyService proxyApi = new();
 
-// Dentro del constructor: sustituir la IP y los puertos remotos.
-proxyLogin.Iniciar(8081, "IP_SERVIDOR", 8081);
-proxyApi.Iniciar(8082, "IP_SERVIDOR", 8082);
+public MainViewModel()
+{
+    // El diseñador de Rider también puede ejecutar el constructor.
+    // No abrir sockets ni iniciar servicios en la vista previa.
+    if (Design.IsDesignMode)
+        return;
+
+    // Ejemplo: Tomcat está en el equipo Desktop y en Android es remoto.
+    if (OperatingSystem.IsAndroid())
+    {
+        proxyLogin.Iniciar(8081, "192.168.22.150", 8081);
+    }
+
+    // Ejemplo: API remota en ambas plataformas.
+    proxyApi.Iniciar(8082, "192.168.22.150", 8082);
+
+    // Resto del constructor: servicios, datos y temporizador.
+}
 ~~~
 
-El servidor debe ser accesible desde el dispositivo. Si los servicios se ejecutan directamente en el mismo equipo y ocupan los puertos locales, no iniciar el proxy en esos puertos.
+Sustituir la IP de ejemplo por la del servidor del alumno. Si Tomcat es remoto también desde Desktop, iniciar proxyLogin en Desktop; si Spring Boot está en localhost:8082, no iniciar proxyApi en ese equipo. Nunca abrir un proxy en un puerto que ya esté ocupado por el servicio real.
 
 ## 13. Autenticación mediante JWT
 
@@ -671,7 +806,29 @@ Para la prueba local con un cliente OAuth web:
 | Origen JavaScript | http://localhost:8081 |
 | URI de retorno | http://localhost:8081/google |
 
-El JSP de login debe utilizar esa misma URI de retorno. El servlet verifica la identidad de Google y la protección CSRF, y el servidor emite su propio JWT. Mantener HttpOnly y SameSite=Lax en la cookie de autenticación.
+Google Cloud registra un cliente OAuth de tipo aplicación web y proporciona un Client ID público. No ejecuta nuestro servlet ni redirige el tráfico TCP. En login.jsp:
+
+~~~html
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<div id="g_id_onload"
+     data-client_id="${googleClientId}"
+     data-login_uri="http://localhost:8081/google"
+     data-ux_mode="redirect"
+     data-auto_prompt="false"
+     data-use_fedcm_for_button="false"
+     data-auto_select="false">
+</div>
+
+<div class="g_id_signin"
+     data-type="standard"
+     data-size="large">
+</div>
+~~~
+
+El JavaScript de Google crea el botón y Chrome se comunica directamente con accounts.google.com por Internet. En el retorno, Chrome hace POST a localhost:8081/google con credential (ID token) y g_csrf_token. ProxyLogin transporta la petición hasta GoogleServlet. Java verifica CSRF e identidad, busca o registra al usuario en Oracle según las reglas de cuentas y genera nuestro JWT. La respuesta establece AUTH_TOKEN (HttpOnly, SameSite=Lax) y redirige a /panel. Chrome guarda la cookie y realiza GET /panel; PanelServlet valida el JWT y devuelve el HTML generado por panel.jsp.
+
+La configuración localhost es para desarrollo y pruebas. No incluir secretos OAuth ni claves de firma del JWT en Avalonia.
 
 ### 13.2. Retorno desde panel.jsp
 
@@ -682,10 +839,10 @@ El JSP de login debe utilizar esa misma URI de retorno. El servlet verifica la i
 </a>
 ~~~
 
-!!! warning "Retorno experimental, no validado todavía en Android"
+!!! warning "Retorno experimental para las prácticas"
     El código de clase prueba si Chrome entrega AUTH_TOKEN al receptor HTTP local: las cookies no se aíslan por puerto. Esto también implica que otras aplicaciones locales podrían acceder a la cookie. No es un flujo de autenticación seguro para producción. Realizar solo pruebas controladas con cuentas y datos de prueba. En producción utilizar HTTPS, un código de un solo uso vinculado al intento de autenticación mediante PKCE, y almacenamiento seguro.
 
-### 13.3. ConfiguracionView.axaml.cs
+### 13.3. MainView.axaml.cs (o ConfiguracionView si el login se abre desde esa página)
 
 ~~~csharp
 using System;
@@ -695,14 +852,18 @@ using Avalonia.SimplePreferences;
 
 namespace AndroidExample.Views;
 
-public partial class ConfiguracionView : ContentPage
+public partial class MainView : UserControl
 {
     // Evitar que diferentes instancias abran el mismo puerto simultáneamente.
     private static bool iniciandoSesion;
 
-    public ConfiguracionView()
+    public MainView()
     {
         InitializeComponent();
+
+        // No iniciar el login ni abrir puertos en la vista previa de Rider.
+        if (Design.IsDesignMode)
+            return;
 
         Loaded += async (_, _) =>
         {
@@ -720,12 +881,16 @@ public partial class ConfiguracionView : ContentPage
                 listener.Prefixes.Add("http://localhost:7891/retorno/");
                 listener.Start();
 
-                await TopLevel.GetTopLevel(this)!.Launcher
+                // Solicitar a Android abrir el navegador predeterminado.
+                // El resultado indica si se ha abierto la URL, no si hay JWT.
+                bool abierto = await TopLevel.GetTopLevel(this)!.Launcher
                     .LaunchUriAsync(new Uri("http://localhost:8081/login"));
+                if (!abierto)
+                    return;
 
-                // Limitar la espera para no dejar el receptor abierto indefinidamente.
+                // Esperar sin bloquear la interfaz (dentro del límite del servicio Android).
                 var context = await listener.GetContextAsync()
-                    .WaitAsync(TimeSpan.FromMinutes(3));
+                    .WaitAsync(TimeSpan.FromMinutes(2));
 
                 // Prueba de recepción de la cookie, sin mostrar su contenido.
                 string? token = context.Request.Cookies["AUTH_TOKEN"]?.Value;
@@ -736,8 +901,20 @@ public partial class ConfiguracionView : ContentPage
                     Preferences.Set("token", token);
                     Console.WriteLine("JWT recibido: " + token.Length);
 
-                    // Solicitar a Android volver a la actividad principal.
-                    context.Response.Redirect("androidexample://login");
+                    if (OperatingSystem.IsAndroid())
+                    {
+                        // Android resuelve el IntentFilter de MainActivity.
+                        context.Response.Redirect("androidexample://login");
+                    }
+                    else
+                    {
+                        // En Desktop, el usuario regresa manualmente a la app.
+                        context.Response.ContentType = "text/plain; charset=utf-8";
+                        byte[] mensaje = System.Text.Encoding.UTF8.GetBytes(
+                            "Sesión iniciada. Puedes volver a DinoApp.");
+                        context.Response.ContentLength64 = mensaje.Length;
+                        await context.Response.OutputStream.WriteAsync(mensaje);
+                    }
                 }
                 else
                 {
@@ -760,7 +937,38 @@ public partial class ConfiguracionView : ContentPage
 }
 ~~~
 
-La redirección al deep link es específica de Android y puede ser bloqueada por el navegador. En Desktop el retorno a la ventana no está implementado. El receptor de ejemplo no vincula criptográficamente el callback al intento de login: no debe aceptarse como mecanismo definitivo de sesión.
+La redirección al deep link es específica de Android y puede ser bloqueada por el navegador. El botón de retorno del panel es el que inicia la petición a 7891; LaunchUriAsync no devuelve el JWT. En Desktop se muestra un mensaje y el usuario vuelve manualmente a la ventana. No hay que abrir simultáneamente un NativeWebView mediante Interaction.Behaviors y un navegador externo.
+
+El receptor de ejemplo no vincula criptográficamente el callback al intento de login: no debe aceptarse como mecanismo definitivo de sesión.
+
+#### Problemas detectados en clase
+
+| Síntoma | Causa o diagnóstico |
+|---|---|
+| Google se queda en gsi/transform | Comprobar si el proxy pierde acceso a la red cuando Avalonia pasa a segundo plano; el ForegroundService permitió continuar el login en las pruebas. |
+| Address already in use | Comprobar el propietario del puerto con ss. Si Tomcat o Spring Boot están en el propio equipo, no abrir un proxy sobre el mismo puerto. |
+| Puertos 8082 y 7891 reaparecen ocupados por dotnet | Rider puede ejecutar Avalonia.Designer.HostApp.dll. Evitar ejecutar servicios desde Design.IsDesignMode tanto en el ViewModel como en MainView. |
+| Google llega al panel pero no hay JWT en Avalonia | Pulsar Volver a la aplicación antes de agotar la espera del receptor y comprobar AUTH_TOKEN en la petición a 7891. |
+
+En Linux (Desktop):
+
+~~~bash
+sudo ss -ltnp | grep -E ':8081|:8082|:7891'
+ps -eo pid,ppid,args | grep -E 'dotnet|DInos'
+~~~
+
+Si se confirma que el diseñador mantiene sockets abiertos, cerrar la vista previa de Rider o terminar el proceso de diseñador y recompilar, después de añadir las comprobaciones de Design.IsDesignMode.
+
+En Android, para comprobar los sockets locales y los mensajes del proxy:
+
+~~~bash
+adb shell ss -ltn
+adb logcat -d -s DOTNET | grep -E 'PROXY|LOGIN|SERVICIO'
+~~~
+
+adb reverse solo se utilizó para aislar el fallo. No es necesario para ejecutar la aplicación con el proxy. No es necesario desactivar el freezer de Android.
+
+
 
 ### 13.4. Service/JwtService.cs
 
@@ -1023,4 +1231,4 @@ private void CerrarSesion()
 Los fragmentos anteriores se integran en MainViewModel junto con el formulario, la colección Dinosaurios, las propiedades observables y los comandos CRUD. Añadir los using correspondientes: System, System.Linq, System.Net.Http, System.Threading.Tasks, Avalonia.Collections, Avalonia.SimplePreferences, Avalonia.Threading, CommunityToolkit.Mvvm.ComponentModel, CommunityToolkit.Mvvm.Input y los namespaces propios.
 
 !!! note "Alcance de la implementación"
-    La guía reproduce la arquitectura y las versiones del proyecto de clase, con comentarios y limpieza de dependencias ajenas. El retorno del JWT sigue pendiente de validación en Android. La caducidad y renovación del token, el aislamiento de sesiones y de colas por usuario, las bajas remotas y la atomicidad entre la escritura SQLite y la cola de Shiny requieren trabajo adicional. No se ha compilado ni probado esta adaptación completa.
+    La guía reproduce la arquitectura y las versiones del proyecto de clase, con comentarios y limpieza de dependencias ajenas. El servicio en primer plano permitió continuar la autenticación en Android en las pruebas de clase; el flujo de retorno por cookie sigue siendo experimental y debe verificarse en cada instalación. La caducidad y renovación del token, el aislamiento de sesiones y de colas por usuario, las bajas remotas y la atomicidad entre la escritura SQLite y la cola de Shiny requieren trabajo adicional. No se ha compilado ni probado esta adaptación completa.

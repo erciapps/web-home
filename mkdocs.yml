@@ -47,6 +47,7 @@ nav:
   - PMDM:
       - Portada: pmdm/index.md
       - Avalonia · SQLite, Shiny y JWT:
+          - Arquitectura y flujo de autenticación: pmdm/avalonia-flujo-login.md
           - Guía de configuración: pmdm/avalonia-sqlite-shiny-jwt.md
       - Práctica · DinoManager SQLite y PowerSync: pmdm/dinomanager-sqlite-powersync.md
       - Videojuegos 2D con Unity: pmdm/videojuegos/index.md

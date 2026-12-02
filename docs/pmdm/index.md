@@ -13,7 +13,7 @@ Material de clase, prácticas y recursos del módulo de **Programación Multimed
 
     Guía de configuración de DinoManager para Desktop y Android: paquetes NuGet, código comentado, persistencia local, autenticación y sincronización mediante API REST.
 
-    [:octicons-arrow-right-24: Abrir guía](avalonia-sqlite-shiny-jwt.md)
+    [:octicons-arrow-right-24: Arquitectura y login](avalonia-flujo-login.md) · [:octicons-arrow-right-24: Guía de configuración](avalonia-sqlite-shiny-jwt.md)
 
 -   :material-database-sync:{ .lg .middle } **Práctica · DinoManager: SQLite y PowerSync (parte 1)**
 
