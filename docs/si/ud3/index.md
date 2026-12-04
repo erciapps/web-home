@@ -90,7 +90,7 @@ Utiliza exclusivamente la IP WAN estática y los puertos externos asignados a tu
     <div class="si-card-top"><span class="si-code">REPASO UD3</span><span class="si-state available">Disponible</span></div>
     <div class="si-unit-icon">NAT</div>
     <h3>Esquemas de red y redirección de puertos</h3>
-    <p>Resuelve ejercicios de direccionamiento, rutas estáticas, acceso a servicios, redirecciones encadenadas y diagnóstico. Incluye tres esquemas y tablas para completar.</p>
+    <p>Resuelve ejercicios de direccionamiento, rutas estáticas, acceso a servicios, redirecciones encadenadas y diagnóstico. Incluye cuatro esquemas de red, uno original de los materiales de clase, y tablas para completar.</p>
     <div class="si-card-bottom"><div class="si-ra"><span>IPv4 · Rutas · NAT · TCP</span></div><div class="si-actions"><a class="si-button" href="ejercicios/redirecciones/">Ver ejercicios <span>→</span></a></div></div>
   </article>
 </div>

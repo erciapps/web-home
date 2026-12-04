@@ -233,3 +233,46 @@ Utiliza los esquemas anteriores. Cada caso es independiente.
 | 6 | La redirección apunta correctamente al servidor, pero el servicio no está en ejecución. | |
 
 Justifica cada respuesta indicando si el fallo está relacionado con direccionamiento, puerta de enlace, DNS, rutas, redirección de puertos o servicio de destino.
+
+
+## Ejercicio 5 · Esquema original RED 1
+
+![Esquema original RED 1: routers, switches, VLAN y equipos con sus servicios](red1-original.webp){ loading=lazy }
+
+[Ampliar el esquema original](red1-original.webp)
+
+### Condiciones
+
+- Utiliza las etiquetas IP1 a IP14 y la IP pública de Router 1 que aparecen en el dibujo.
+- Supón que las VLAN y todas las rutas estáticas necesarias están configuradas correctamente, incluidas las rutas de retorno.
+- Router 1 realiza NAT hacia Internet; Router 2, Router 3 y Router 4 solo realizan enrutamiento entre redes.
+- No hay restricciones de firewall. Todos los servicios del dibujo están en escucha en los puertos indicados.
+- Los equipos de Internet solo pueden alcanzar la IP pública. Mantén las redirecciones aplicadas: usa el puerto original si está libre en la WAN; si ya está ocupado, utiliza el primer puerto libre a partir de 8081.
+- Para los accesos internos usa la IP privada del equipo destino siempre que exista una ruta. No se presupone NAT loopback.
+
+### A. Redirecciones
+
+Completa la tabla en orden. Si basta con reutilizar una regla existente, indica la ruta y que no es necesaria una nueva redirección.
+
+| Nº | Acceso solicitado | Ruta IP:PUERTO | Puerto entrada | IP destino | Puerto destino | Nº router |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | EQ8:80 desde Internet | | | | | |
+| 2 | EQ5:80 desde Internet | | | | | |
+| 3 | EQ6:80 desde Internet | | | | | |
+| 4 | EQ7:8080 desde Internet | | | | | |
+| 5 | EQ3:8080 desde Internet | | | | | |
+| 6 | EQ2:22 desde Internet | | | | | |
+| 7 | EQ1:5000 desde Internet | | | | | |
+| 8 | EQ7:5432 desde EQ3 | | | | | |
+| 9 | EQ1:5000 desde EQ6 | | | | | |
+| 10 | EQ8:80 desde EQ7 | | | | | |
+| 11 | EQ5:443 desde Internet (sin servicio en ese puerto) | | | | | |
+| 12 | EQ8:80 desde otro cliente de Internet | | | | | |
+
+### B. Razona
+
+1. ¿Por qué los tres servidores web pueden escuchar en el mismo puerto interno?
+2. ¿Qué router necesita las redirecciones de entrada desde Internet en este escenario? ¿Por qué?
+3. ¿Qué función cumplen los routers intermedios para llegar a EQ5 y EQ6?
+4. ¿Qué puertos externos pueden entrar en conflicto cuando se publican Tomcat y pgAdmin?
+5. ¿Qué cambiaría al publicar EQ6 si Router 2 realizase NAT y Router 1 no tuviera una ruta hacia LAN 1?
