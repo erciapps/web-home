@@ -43,6 +43,7 @@ nav:
               - UD3.2 · MikroTik, DHCP y Webterm: si/ud3/ejercicios/ud3_2.md
               - UD3.3 · Switch MikroTik RouterOS: si/ud3/ejercicios/ud3_3.md
               - UD3.4 · Redirección de puertos con MikroTik: si/ud3/ejercicios/ud3_4.md
+              - Repaso · Esquemas y redirecciones de puertos: si/ud3/ejercicios/redirecciones.md
 
   - PMDM:
       - Portada: pmdm/index.md
