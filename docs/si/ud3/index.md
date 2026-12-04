@@ -78,8 +78,20 @@ Utiliza exclusivamente la IP WAN estática y los puertos externos asignados a tu
     <div class="si-card-top"><span class="si-code">UD3.4</span><span class="si-state available">Disponible</span></div>
     <div class="si-unit-icon">TCP</div>
     <h3>Servidor web y redirección de puertos con MikroTik</h3>
-    <p>Publica un servidor Python de la LAN, configura la redirección desde WinBox y comprueba el acceso desde la WAN.</p>
-    <div class="si-card-bottom"><div class="si-ra"><span>GNS3 · MikroTik · NAT · TCP · Python</span></div><div class="si-actions"><a class="si-button" href="ejercicios/ud3_4/">Ver ejercicio <span>→</span></a></div></div>
+    <p>Interconecta dos LAN, configura rutas estáticas y publica dos servidores Nginx desde WinBox.</p>
+    <div class="si-card-bottom"><div class="si-ra"><span>GNS3 · MikroTik · Rutas · NAT · Nginx</span></div><div class="si-actions"><a class="si-button" href="ejercicios/ud3_4/">Ver ejercicio <span>→</span></a></div></div>
+  </article>
+</div>
+
+## Ejercicios de repaso y preparación de examen
+
+<div class="si-units">
+  <article class="si-card available" style="--accent:#ff7a00">
+    <div class="si-card-top"><span class="si-code">REPASO UD3</span><span class="si-state available">Disponible</span></div>
+    <div class="si-unit-icon">NAT</div>
+    <h3>Esquemas de red y redirección de puertos</h3>
+    <p>Resuelve ejercicios de direccionamiento, rutas estáticas, acceso a servicios, redirecciones encadenadas y diagnóstico. Incluye tres esquemas y tablas para completar.</p>
+    <div class="si-card-bottom"><div class="si-ra"><span>IPv4 · Rutas · NAT · TCP</span></div><div class="si-actions"><a class="si-button" href="ejercicios/redirecciones/">Ver ejercicios <span>→</span></a></div></div>
   </article>
 </div>
 
