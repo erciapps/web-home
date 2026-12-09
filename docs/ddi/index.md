@@ -10,7 +10,7 @@ Recursos, ejemplos y prácticas del módulo de **Desarrollo de Interfaces**.
 
     Cuatro minijuegos 3D para Android: interfaces, interacción táctil, sensores, voz y gestos. **Entrega: 8 de diciembre de 2026**. Exposición en directo.
 
-    [Ver el enunciado](../pmdm/proyecto-minijuegos-3d-android.md)
+    [Ver el enunciado](../pmdm/proyecto-minijuegos-3d-android.md) · [Evaluación obligatoria](../pmdm/proyecto-minijuegos-3d-android.md#autoevaluacion-y-coevaluacion-obligatorias)
 
 
 -   :material-view-grid-outline:{ .lg .middle } **Diseño de interfaces**
