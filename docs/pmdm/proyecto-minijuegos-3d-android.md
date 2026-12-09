@@ -95,6 +95,27 @@ Durante la exposición deberéis:
 
 **Fecha indicada para la exposición: 8 de diciembre de 2026**, pendiente de confirmación presencial al coincidir con festivo.
 
+## Autoevaluación y coevaluación (obligatorias)
+
+Después de cada exposición, cada alumno deberá completar el formulario de CoRubrics para valorar el proyecto presentado por sus compañeros. También deberá evaluar su propio proyecto utilizando el mismo formulario y los mismos criterios.
+
+[Completar formulario de evaluación](https://docs.google.com/forms/d/e/1FAIpQLSfVtkYMxwG0A-8GH6ZdJTj4Pd2i0qVpdTsst27ECM--mn0mAw/viewform){ .md-button .md-button--primary }
+
+!!! danger "Correo identificativo obligatorio"
+    Debéis identificaros con vuestro correo **`damxx@erciapps.es`**, sustituyendo `damxx` por vuestro identificador personal asignado. No utilicéis correos personales ni el identificador de vuestro compañero. **Cada integrante de la pareja debe enviar sus propias valoraciones.**
+
+### Instrucciones
+
+1. Introduce tu correo identificativo y selecciona la pareja o el proyecto que vas a evaluar.
+2. Valora del **1 al 5** cada uno de los ocho aspectos del formulario, atendiendo al funcionamiento, la calidad y la presentación del proyecto.
+3. Escribe un **comentario constructivo obligatorio sobre la presentación**: indica un aspecto positivo y una propuesta concreta de mejora.
+4. Envía una respuesta por cada pareja evaluada, incluida la tuya (autoevaluación).
+
+Valorad de manera objetiva y respetuosa, aplicando los mismos criterios a todos los proyectos.
+
+**Ejemplo de comentario:** «La explicación de los controles fue clara y la demostración de los minijuegos estuvo bien organizada. Mejoraría la presentación mostrando cómo se guardan los resultados».
+
+
 ---
 
 **Objetivo:** conseguir una colección de cuatro minijuegos 3D que sea coherente, original, fácil de utilizar y completamente funcional en Android.
