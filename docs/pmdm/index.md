@@ -29,7 +29,7 @@ Material de clase, prácticas y recursos del módulo de **Programación Multimed
 
     Por parejas, crear cuatro minijuegos 3D en una sola aplicación Unity. Entrega: **8 de diciembre de 2026**. Exposición en directo (fecha presencial pendiente de confirmación por festivo).
 
-    [:octicons-arrow-right-24: Ver enunciado](proyecto-minijuegos-3d-android.md)
+    [:octicons-arrow-right-24: Ver enunciado](proyecto-minijuegos-3d-android.md) · [Evaluación obligatoria](proyecto-minijuegos-3d-android.md#autoevaluacion-y-coevaluacion-obligatorias)
 
 
 -   :material-gamepad-variant:{ .lg .middle } **Videojuegos 2D con Unity**
