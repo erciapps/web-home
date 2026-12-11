@@ -81,6 +81,13 @@ Utiliza exclusivamente la IP WAN estática y los puertos externos asignados a tu
     <p>Interconecta dos LAN, configura rutas estáticas y publica dos servidores Nginx desde WinBox.</p>
     <div class="si-card-bottom"><div class="si-ra"><span>GNS3 · MikroTik · Rutas · NAT · Nginx</span></div><div class="si-actions"><a class="si-button" href="ejercicios/ud3_4/">Ver ejercicio <span>→</span></a></div></div>
   </article>
+  <article class="si-card available" style="--accent:#ff7a00">
+    <div class="si-card-top"><span class="si-code">UD3.5</span><span class="si-state available">Disponible</span></div>
+    <div class="si-unit-icon">VLAN</div>
+    <h3>Segmentación de redes mediante VLAN con MikroTik</h3>
+    <p>Crea dos grupos de equipos en un único switch, configura PVID y puertos de acceso desde WinBox y comprueba su aislamiento.</p>
+    <div class="si-card-bottom"><div class="si-ra"><span>GNS3 · MikroTik · WinBox · VLAN · PVID</span></div><div class="si-actions"><a class="si-button" href="ejercicios/ud3_5/">Ver ejercicio <span>→</span></a></div></div>
+  </article>
 </div>
 
 ## Ejercicios de repaso y preparación de examen
