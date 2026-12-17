@@ -46,6 +46,13 @@ nav:
               - UD3.5 · Segmentación mediante VLAN: si/ud3/ejercicios/ud3_5.md
               - Repaso · Esquemas y redirecciones de puertos: si/ud3/ejercicios/redirecciones.md
 
+      - UD4 · Docker y Docker Compose:
+          - Contenidos: si/ud4/index.md
+          - Ejercicios:
+              - UD4.1 · Mi primer servidor web con Docker: si/ud4/ejercicios/ud4_1.md
+              - UD4.2 · Almacenamiento persistente: si/ud4/ejercicios/ud4_2.md
+              - UD4.3 · Comunicación entre contenedores: si/ud4/ejercicios/ud4_3.md
+
   - PMDM:
       - Portada: pmdm/index.md
       - Avalonia · SQLite, Shiny y JWT:
