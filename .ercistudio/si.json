@@ -407,6 +407,17 @@
             "summary": "Esto es una actividad de ejemplo",
             "title": "Actividad de ejemplo",
             "url": "https://erciapps.es/si/ud5/materiales/m-b7792c4234854de0a7c5f04e19fdc03e/"
+          },
+          {
+            "code": "",
+            "id": "07039a76-d8b8-4b2c-bbb3-23a4a189a64a",
+            "kind": "Actividad",
+            "meta": "",
+            "pageTitle": "Práctica guiada: Identificación y análisis de componentes en una computadora desmontada",
+            "path": "docs/si/ud5/materiales/m-07039a76d8b84b2cbbb323a4a189a64a.md",
+            "summary": "El alumnado identificará los componentes físicos de un sistema informático mediante su observación directa.",
+            "title": "Práctica guiada: Identificación y análisis de componentes en una computadora desmontada",
+            "url": "https://erciapps.es/si/ud5/materiales/m-07039a76d8b84b2cbbb323a4a189a64a/"
           }
         ],
         "live": true,
@@ -489,8 +500,9 @@
     "docs/si/ud4/ejercicios/ud4_2.md": "daaf602cfd80954611f3289c46df62ede9d461d5",
     "docs/si/ud4/ejercicios/ud4_3.md": "c0b4ca8aed8cc76559c83fc5e7e80f1402704d84",
     "docs/si/ud4/index.md": "5bbf73420bfeb246c7f606d5fa045a2807fda764",
-    "docs/si/ud5/index.md": "124aaff38246b3ca213341f9bb9d238e0b5febea",
+    "docs/si/ud5/index.md": "6ef7e7ef08a052e6bdcf674de6b753791805a64b",
+    "docs/si/ud5/materiales/m-07039a76d8b84b2cbbb323a4a189a64a.md": "d2d13915e9dac784c498551308061c2da4e12c54",
     "docs/si/ud5/materiales/m-b7792c4234854de0a7c5f04e19fdc03e.md": "cb6476eb8ad831aef9450cda8ed3dfc5af54fcb9",
-    "mkdocs.yml": "227fafb0992b7421ae160e0e894530d05987e9e4"
+    "mkdocs.yml": "0ddc0f3155a589b7703714e33a30c0df9fcd81e9"
   }
 }
