@@ -418,6 +418,17 @@
             "summary": "El alumnado identificará los componentes físicos de un sistema informático mediante su observación directa.",
             "title": "Práctica guiada: Identificación y análisis de componentes en una computadora desmontada",
             "url": "https://erciapps.es/si/ud5/materiales/m-07039a76d8b84b2cbbb323a4a189a64a/"
+          },
+          {
+            "code": "",
+            "id": "439f093a-2ecc-4212-80be-41cecdb3af81",
+            "kind": "Actividad",
+            "meta": "",
+            "pageTitle": "Reconocimiento de componentes físicos y su interconexión en un sistema informático",
+            "path": "docs/si/ud5/materiales/m-439f093a2ecc421280be41cecdb3af81.md",
+            "summary": "Reconocer los componentes físicos de un ordenador y cómo se comunican entre sí.",
+            "title": "Enunciado revisado: Reconocimiento de componentes físicos y su interconexión en un sistema informático",
+            "url": "https://erciapps.es/si/ud5/materiales/m-439f093a2ecc421280be41cecdb3af81/"
           }
         ],
         "live": true,
@@ -500,9 +511,10 @@
     "docs/si/ud4/ejercicios/ud4_2.md": "daaf602cfd80954611f3289c46df62ede9d461d5",
     "docs/si/ud4/ejercicios/ud4_3.md": "c0b4ca8aed8cc76559c83fc5e7e80f1402704d84",
     "docs/si/ud4/index.md": "5bbf73420bfeb246c7f606d5fa045a2807fda764",
-    "docs/si/ud5/index.md": "6ef7e7ef08a052e6bdcf674de6b753791805a64b",
+    "docs/si/ud5/index.md": "bb4a14c088a0b03120e7c33d4406b7f30b894ff9",
     "docs/si/ud5/materiales/m-07039a76d8b84b2cbbb323a4a189a64a.md": "d2d13915e9dac784c498551308061c2da4e12c54",
+    "docs/si/ud5/materiales/m-439f093a2ecc421280be41cecdb3af81.md": "c56169d4d88f510d70642fe13ddaa9f80e38c875",
     "docs/si/ud5/materiales/m-b7792c4234854de0a7c5f04e19fdc03e.md": "cb6476eb8ad831aef9450cda8ed3dfc5af54fcb9",
-    "mkdocs.yml": "0ddc0f3155a589b7703714e33a30c0df9fcd81e9"
+    "mkdocs.yml": "dff49dcb9c15a5f1c37f467ac56830bf543eae28"
   }
 }
