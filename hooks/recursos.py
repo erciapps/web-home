@@ -3,6 +3,11 @@
 No abre URLs, no lee archivos adjuntos y no inserta nombres ni rutas en los iconos.
 Las tarjetas reflejan los adjuntos de su destino inmediato, sin recursión.
 """
+import base64
+import hashlib
+import re
+from pathlib import Path
+from html import escape
 from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 from collections import Counter
@@ -53,6 +58,175 @@ def badge(k, count=1, picture=False):
             '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" '
             'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
             f'<path d="{icon}"/></svg>{label}</span>')
+
+
+# Los marcadores se interpretan después de Markdown. Un ejemplo en un bloque
+# de código llega escapado, y no puede transformarse en una imagen o un visor.
+ASSET = re.compile(r'https://erciapps\.es/(?:si|ddi|pmdm|proyecto2|recursos)/archivos/a-[a-f0-9]{32}\.(jpg|png|webp|pdf)')
+IMAGE = re.compile(r'es32:image:([1-9][0-9]|100):(left|center|right):([01]):([A-Za-z0-9_-]{0,2134})')
+PDF = re.compile(r'es32:pdf:([1-9][0-9]{2,3})')
+STATIC = Path(__file__).resolve().parent
+MEDIA_CSS = '\n'.join((STATIC / x).read_text(encoding='utf-8') for x in ('visor32.css','lector32.css'))
+MEDIA_JS = '\n;\n'.join((STATIC / x).read_text(encoding='utf-8') for x in ('visor32.js','pdf32.js','lector32.js'))
+
+
+_inline = False
+
+
+def on_files(files, *, config, **kwargs):
+    # Material cambia el artículo sin recargar la cabecera. Los dos recursos
+    # estáticos se comparten entre todas las páginas y se descargan una vez.
+    from mkdocs.structure.files import File
+    global _inline
+    _inline = not hasattr(File, 'generated')
+    if not _inline:
+        for name in ('pdf.min.js','pdf.worker.min.js','LICENSE.txt'):
+            dest = 'assets/javascripts/pdfjs-5.6.205/' + name
+            files.append(File.generated(config,dest,content=(STATIC/'vendor'/name).read_bytes()))
+        for folder, ext, data, extras in [
+            ('stylesheets', 'css', MEDIA_CSS, config.extra_css),
+            ('javascripts', 'js', MEDIA_JS, config.extra_javascript),
+        ]:
+            digest = hashlib.sha256(data.encode()).hexdigest()[:16]
+            path = f'assets/{folder}/erci-visor32-{digest}.{ext}'
+            files.append(File.generated(config, path, content=data))
+            if not any(str(entry)==path for entry in extras):
+                extras.append(path)
+    return files
+
+
+def figure(src, title, opts):
+    width, align, zoom, raw = opts.groups()
+    try:
+        cap = base64.b64decode(raw + '=' * (-len(raw) % 4), altchars=b'-_', validate=True)
+        if base64.urlsafe_b64encode(cap).rstrip(b'=').decode() != raw:
+            return
+        caption = cap.decode('utf-8')
+    except (ValueError, UnicodeError):
+        return
+    if len(caption) > 400 or re.search(r'[<>\x00-\x1f\x7f-\x9f\u2028\u2029]', caption):
+        return
+    picture = f'<img src="{src}" alt="{escape(title)}" loading="lazy" decoding="async">'
+    if zoom == '1':
+        label = 'Ampliar imagen' + (' · ' + title if title else '')
+        picture = (f'<button type="button" class="es32-open" aria-label="{escape(label)}" '
+                   f'aria-haspopup="dialog" title="Ampliar imagen">{picture}</button>')
+    legend = f'<figcaption>{escape(caption)}</figcaption>' if caption else ''
+    return (f'<figure class="es32-image" data-align="{align}" style="--es32-width:{width}%">'
+            f'{picture}{legend}</figure>')
+
+
+def document(src, title, opts):
+    height = int(opts[1])
+    if not 320 <= height <= 1200:
+        return
+    title = escape(title.strip() or 'Documento PDF')
+    return (f'<div class="es32-pdf" style="--es32-height:{height}px">'
+            f'<div class="es32-pdfbar"><strong>{badge("pdf")}{title}</strong>'
+            f'<a href="{src}" target="_blank" rel="noopener noreferrer" aria-label="Abrir PDF en otra pestaña · {title}">'
+            'Abrir PDF <span aria-hidden="true">↗</span></a>'
+            f'<a href="{src}" download aria-label="Descargar PDF · {title}">Descargar</a></div>'
+            f'<iframe src="{src}" title="{title}" loading="lazy" referrerpolicy="no-referrer"></iframe></div>')
+
+
+class MediaBlocks(HTMLParser):
+    """Solo acepta un párrafo de una imagen o enlace, seguido de su marcador."""
+    def __init__(self, source):
+        super().__init__()
+        self.source = source
+        self.lines = [0] + [n+1 for n,c in enumerate(source) if c=='\n']
+        self.ignored = []
+        self.pending = self.block = None
+        self.out, self.cursor = [], 0
+        self.feed(source)
+        self.close()
+
+    def pos(self):
+        line,col = self.getpos()
+        return self.lines[line-1] + col
+
+    def handle_starttag(self, tag, attrs):
+        if tag in SKIP:
+            self.ignored.append(tag)
+            self.block = None
+        if self.ignored:
+            return
+        if tag == 'p':
+            self.block = dict(start=self.pos(),kind='',title=[],link=False)
+            return
+        b = self.block
+        if not b:
+            return
+        if b['link'] and tag in ('em','strong','del','b','i','mark'):
+            return
+        if b['kind'] or tag not in ('img','a'):
+            self.block = None
+            return
+        a = dict(attrs)
+        src = a.get('src' if tag=='img' else 'href') or ''
+        found = ASSET.fullmatch(src)
+        if not found or (tag=='a') != (found[1]=='pdf'):
+            self.block = None
+            return
+        b.update(src=src, kind=tag, link=tag=='a')
+        if tag == 'img':
+            b['title'].append(a.get('alt') or '')
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag,attrs)
+        if tag not in VOID:
+            self.handle_endtag(tag)
+
+    def handle_data(self, data):
+        if self.block:
+            if self.block['link']:
+                self.block['title'].append(data)
+            elif data.strip():
+                self.block = None
+
+    def handle_endtag(self, tag):
+        if self.ignored:
+            if self.ignored[-1]==tag:
+                self.ignored.pop()
+            return
+        b = self.block
+        if not b:
+            return
+        if tag=='a':
+            b['link'] = False
+        elif tag=='p':
+            if b['kind'] and not b['link']:
+                b['end'] = self.pos()+4
+                self.pending = b
+            self.block = None
+
+    def handle_comment(self, data):
+        b, self.pending = self.pending, None
+        if not b or self.ignored or self.source[b['end']:self.pos()].strip():
+            return
+        marker = '<!--' + data + '-->'
+        if not self.source.startswith(marker, self.pos()):
+            return
+        pattern, render = (IMAGE,figure) if b['kind']=='img' else (PDF,document)
+        opts = pattern.fullmatch(data)
+        title = ''.join(b['title'])
+        if (len(title)>180 or (b['kind']=='a' and not title.strip())
+                or re.search(r'[<>\[\]\\*\x60\x00-\x1f\x7f-\x9f\u2028\u2029]',title)):
+            return
+        if opts:
+            media = render(b['src'], title, opts)
+            if media:
+                self.out.extend((self.source[self.cursor:b['start']], media))
+                self.cursor = self.pos()+len(marker)
+
+    def html(self):
+        return ''.join([*self.out,self.source[self.cursor:]])
+
+
+def on_page_content(html, **kwargs):
+    if '<!--es32:' in html:
+        return MediaBlocks(html).html()
+    return html
 
 
 def kind(href):
@@ -132,12 +306,14 @@ class Content(HTMLParser):
         if card is not None:
             card['inline']=True
         if tag=='a':
-            item['file']=k
+            if 'es32-pdfbar' not in parent.get('cls',set()):
+                item['file']=k
         elif tag=='img':
             anchor = item.get('anchor')
             if anchor:
                 anchor['picture']=True
             elif (a.get('alt') != '' and parent.get('tag') not in ('picture', 'figure')
+                  and 'es32-open' not in parent.get('cls',set())
                   and not cls.intersection({'emoji', 'icon', 'logo'})):
                 self.edits.append((at,at,badge(k,picture=True)))
 
@@ -215,5 +391,9 @@ def on_env(env, *, config, files, **kwargs):
 
 
 def on_post_page(output, **kwargs):
-    # Material puede navegar sin recargar la cabecera. La hoja se sirve en todas las páginas.
-    return output.replace('</head>','<style id="erci-recursos">'+CSS+'</style></head>',1)
+    # Las versiones anteriores a MkDocs 1.6 carecen de File.generated.
+    css = CSS
+    if _inline:
+        css += MEDIA_CSS
+        output = output.replace('</body>','<script id="erci-visor32">'+MEDIA_JS+'</script></body>',1)
+    return output.replace('</head>','<style id="erci-recursos">'+css+'</style></head>',1)

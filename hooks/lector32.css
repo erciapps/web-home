@@ -1,0 +1,62 @@
+/* PDF.js solo en navegadores sin lector PDF integrado. */
+.es32-pdf .es32-reader {
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto; box-sizing:border-box;
+  width:100%; min-width:0; height:var(--es32-height,640px); min-height:240px;
+  max-width:100%; overflow:hidden; background:#333b48; color:#f8faff;
+  font:500 14px/1.35 system-ui,sans-serif; text-align:center;
+}
+.es32-reader .es32-readtools {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  background:#202938; color:#f7faff; padding:7px; gap:5px 8px; min-width:0;
+}
+.es32-reader .es32-readtools>div {
+  display:flex; align-items:center; justify-content:center;
+  gap:4px; flex:1 1 auto; min-width:0; font-variant-numeric:tabular-nums;
+}
+.es32-reader .es32-readtools :is(button,input) {
+  box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
+  width:auto; min-width:36px; min-height:36px; margin:0; padding:2px 6px;
+  background:#324052; border:1px solid #8091aa7d; border-radius:7px;
+  color:#fff; font:500 21px/1 system-ui,sans-serif; box-shadow:none; cursor:pointer;
+}
+.es32-reader .es32-readtools button[data-pdf="fit"] {
+  width:66px; padding:2px; font-size:14px; white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.es32-reader .es32-readtools input {
+  width:52px; min-width:0; color:#142139; background:white;
+  font-size:16px; text-align:center; cursor:text; appearance:none;
+}
+.es32-reader .es32-readtools button:hover:not(:disabled) { background:#456084 }
+.es32-reader .es32-readtools button:disabled { opacity:.45; cursor:default }
+.es32-reader .es32-readtools :focus-visible { outline:2px solid #9ed5ff; outline-offset:1px }
+.es32-reader .es32-paper {
+  box-sizing:border-box; overflow:auto; position:relative; padding:10px 12px;
+  min-height:0; min-width:0; max-width:100%; scrollbar-gutter:stable;
+  overscroll-behavior-x:contain; touch-action:pan-x pan-y pinch-zoom;
+}
+.es32-reader .es32-paper:focus-visible { outline:3px solid #9ed5ff; outline-offset:-3px }
+.es32-reader .es32-paper canvas,.md-typeset .es32-reader .es32-paper canvas {
+  display:block; margin:0 auto; max-width:none; max-height:none;
+  background:white; box-shadow:0 2px 10px #0006; border:none; padding:0;
+}
+.es32-reader .es32-readstatus {
+  color:#e7edf9; background:#202938; padding:5px 8px;
+  font-size:13px; overflow-wrap:anywhere; min-width:0;
+}
+.es32-reader.is-error .es32-readstatus {
+  color:#ffdfaa; padding:1em; font-size:14px; flex:1 1 auto;
+}
+.es32-reader.is-error .es32-paper { display:none }
+.es32-reader.is-error .es32-readstatus { display:grid; place-items:center }
+.es32-reader.is-error .es32-readtools { display:none }
+.es32-pdf .es32-reader.is-error { display:block; height:auto; min-height:0 }
+.es32-reader .es32-pagecopy {
+  position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+  top:0; left:0; clip-path:inset(50%); overflow:hidden; border:0;
+}
+@media (max-width:640px) {
+  .es32-pdf .es32-reader { max-height:72vh; max-height:72dvh }
+  .es32-reader .es32-readtools :is(button,input) { min-height:40px }
+  .es32-reader .es32-readtools button { min-width:40px }
+}
+@media print { .es32-pdf .es32-reader { display:none!important } }
