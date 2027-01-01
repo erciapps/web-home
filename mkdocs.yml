@@ -7,8 +7,11 @@ nav:
 
   - Sistemas Informáticos:
       - Portada: si/index.md
-      - UD1 · Introducción al entorno Linux:
+      - "UD1 · Introducción al entorno Linux":
           - Contenidos: si/ud1/index.md
+          - Entregables:
+              - Entregable UD1 · Gestor de archivos (45 min): si/ud1/ejercicios/entregable_ud1.md
+              - ENTREGABLE 2 UD1 · Preparar y comprobar (60 min): si/ud1/ejercicios/entregable_ud1_2.md
           - Ejercicios:
               - UD1.2 · Creación de directorios: si/ud1/ejercicios/ud1_2.md
               - UD1.3 · Rutas absolutas y relativas: si/ud1/ejercicios/ud1_3.md
@@ -18,9 +21,7 @@ nav:
               - UD1.7 · Generación de estructuras desde un fichero: si/ud1/ejercicios/ud1_7.md
               - UD1.8 · Gestión automatizada de archivos: si/ud1/ejercicios/ud1_8.md
               - UD1.9 · Validador automático de entregas: si/ud1/ejercicios/ud1_9.md
-              - Entregable UD1 · Gestor de archivos (45 min): si/ud1/ejercicios/entregable_ud1.md
-              - ENTREGABLE 2 UD1 · Preparar y comprobar (60 min): si/ud1/ejercicios/entregable_ud1_2.md
-      - UD2 · Usuarios, permisos, procesos y servicios:
+      - "UD2 · Usuarios, permisos, procesos y servicios":
           - Contenidos · Administración de Linux: si/ud2/index.md
           - Ejercicios:
               - UD2.1 · chmod y chown: si/ud2/ejercicios/ud2_1.md
@@ -36,7 +37,7 @@ nav:
               - Tarea 1 · Panel de mantenimiento: si/ud2/tareas/tarea_01.md
               - Tarea 2 · Panel de almacenamiento: si/ud2/tareas/tarea_02.md
               - Tarea 3 · Panel de actividad del sistema: si/ud2/tareas/tarea_03.md
-      - UD3 · Redes TCP/IP y conectividad:
+      - "UD3 · Redes TCP/IP y conectividad":
           - Contenidos: si/ud3/index.md
           - Ejercicios:
               - UD3.1 · Creación de una red local con GNS3: si/ud3/ejercicios/ud3_1.md
@@ -44,14 +45,16 @@ nav:
               - UD3.3 · Switch MikroTik RouterOS: si/ud3/ejercicios/ud3_3.md
               - UD3.4 · Redirección de puertos con MikroTik: si/ud3/ejercicios/ud3_4.md
               - UD3.5 · Segmentación mediante VLAN: si/ud3/ejercicios/ud3_5.md
+          - Ejercicios de repaso y preparación de examen:
               - Repaso · Esquemas y redirecciones de puertos: si/ud3/ejercicios/redirecciones.md
-
-      - UD4 · Docker y Docker Compose:
+      - "UD4 · Docker y Docker Compose":
           - Contenidos: si/ud4/index.md
           - Ejercicios:
               - UD4.1 · Mi primer servidor web con Docker: si/ud4/ejercicios/ud4_1.md
               - UD4.2 · Almacenamiento persistente: si/ud4/ejercicios/ud4_2.md
               - UD4.3 · Comunicación entre contenedores: si/ud4/ejercicios/ud4_3.md
+      - "UD5 · Virtualización e instalación de sistemas operativos":
+          - Contenidos: si/ud5/index.md
 
   - PMDM:
       - Portada: pmdm/index.md

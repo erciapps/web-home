@@ -397,11 +397,11 @@
         "code": "UD5",
         "id": "u5",
         "items": [],
-        "live": false,
+        "live": true,
         "path": "docs/si/ud5/index.md",
         "ra": "RA2",
         "summary": "Virtualización e instalación de sistemas operativos.",
-        "title": "Virtualización e instalación",
+        "title": "Virtualización e instalación de sistemas operativos",
         "url": "https://erciapps.es/si/ud5/"
       },
       {
@@ -441,7 +441,7 @@
   },
   "schema": "ercistudio/si/3",
   "sources": {
-    "docs/si/index.md": "91d35165a192dd2cc7ffabdfc9fda250fe425b85",
+    "docs/si/index.md": "666707887dd1a1d7871284f02b1761c4e51e6055",
     "docs/si/ud1/ejercicios/entregable_ud1.md": "2c64ba6d528e53d0f256bf36aa8ed27d9122ea06",
     "docs/si/ud1/ejercicios/entregable_ud1_2.md": "8da3d607b9cc5d2b175a7c137519b25f8a1a2805",
     "docs/si/ud1/ejercicios/ud1_2.md": "5e2a00ca6c463467f92ed04af1864f606a883b69",
@@ -477,6 +477,7 @@
     "docs/si/ud4/ejercicios/ud4_2.md": "daaf602cfd80954611f3289c46df62ede9d461d5",
     "docs/si/ud4/ejercicios/ud4_3.md": "c0b4ca8aed8cc76559c83fc5e7e80f1402704d84",
     "docs/si/ud4/index.md": "5bbf73420bfeb246c7f606d5fa045a2807fda764",
-    "mkdocs.yml": "0143d049b6126d1138ce069d85366c7ba34c1a46"
+    "docs/si/ud5/index.md": "ac032c78733467d685847a709b9315af2e985f19",
+    "mkdocs.yml": "0750513dea05edc49388758ba3a974e0cb9ee6d3"
   }
 }

@@ -19,7 +19,7 @@ hide:
     <div class="si-stats">
       <div><strong>08</strong><span>Unidades didácticas</span></div>
       <div><strong>07</strong><span>Resultados de aprendizaje</span></div>
-      <div><strong>04</strong><span>Unidades disponibles</span></div>
+      <div><strong>05</strong><span>Unidades disponibles</span></div>
     </div>
   </section>
 
@@ -33,35 +33,19 @@ hide:
 
   <section class="si-units">
     <article class="si-card si-card-featured available" style="--accent:#ff7a00">
-      <div class="si-card-top">
-        <span class="si-code">UD1</span>
-        <span class="si-state available">Disponible</span>
-      </div>
+      <div class="si-card-top"><span class="si-code">UD1</span><span class="si-state available">Disponible</span></div>
       <div class="si-unit-icon">&gt;_</div>
       <h3>Introducción al entorno Linux</h3>
       <p>Terminal, comandos básicos y gestión de paquetes.</p>
-      <div class="si-card-bottom">
-        <div class="si-ra"><span>RA4</span><span>RA3</span></div>
-        <div class="si-actions">
-          <a class="si-button" href="ud1/">Acceder <span>→</span></a>
-        </div>
-      </div>
+      <div class="si-card-bottom"><div class="si-ra"><span>RA4</span><span>RA3</span></div><div class="si-actions"><a class="si-button" href="ud1/">Acceder <span>→</span></a></div></div>
     </article>
 
     <article class="si-card available" style="--accent:#ff7a00">
-      <div class="si-card-top">
-        <span class="si-code">UD2</span>
-        <span class="si-state available">Disponible</span>
-      </div>
+      <div class="si-card-top"><span class="si-code">UD2</span><span class="si-state available">Disponible</span></div>
       <div class="si-unit-icon">$</div>
       <h3>Usuarios, permisos, procesos y servicios</h3>
       <p>Permisos y grupos, ps, top, htop, kill y pkill. Primer servidor Flask con botones HTML, comandos Python y una introducción a systemd.</p>
-      <div class="si-card-bottom">
-        <div class="si-ra"><span>RA4</span></div>
-        <div class="si-actions">
-          <a class="si-button" href="ud2/">Acceder <span>→</span></a>
-        </div>
-      </div>
+      <div class="si-card-bottom"><div class="si-ra"><span>RA4</span></div><div class="si-actions"><a class="si-button" href="ud2/">Acceder <span>→</span></a></div></div>
     </article>
 
     <article class="si-card available" style="--accent:#ff7a00">
@@ -80,12 +64,12 @@ hide:
       <div class="si-card-bottom"><div class="si-ra"><span>RA4</span><span>RA5</span><span>RA6</span></div><div class="si-actions"><a class="si-button" href="ud4/">Acceder <span>→</span></a></div></div>
     </article>
 
-    <article class="si-card" style="--accent:#ff7a00">
-      <div class="si-card-top"><span class="si-code">UD5</span><span class="si-state">En preparación</span></div>
+    <article class="si-card available" style="--accent:#ff7a00">
+      <div class="si-card-top"><span class="si-code">UD5</span><span class="si-state available">Disponible</span></div>
       <div class="si-unit-icon">VM</div>
-      <h3>Virtualización e instalación</h3>
+      <h3>Virtualización e instalación de sistemas operativos</h3>
       <p>Virtualización e instalación de sistemas operativos.</p>
-      <div class="si-card-bottom"><div class="si-ra"><span>RA2</span></div><span class="si-soon">Próximamente</span></div>
+      <div class="si-card-bottom"><div class="si-ra"><span>RA2</span></div><div class="si-actions"><a class="si-button" href="ud5/">Acceder <span>→</span></a></div></div>
     </article>
 
     <article class="si-card" style="--accent:#ff7a00">
