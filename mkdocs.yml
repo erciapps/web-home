@@ -169,3 +169,5 @@ not_in_nav: |
   /pmdm/videojuegos/09-orientacion-personaje.md
   /pmdm/videojuegos/ercigame-2d-primeros-pasos.md
 
+hooks:
+  - hooks/recursos.py
