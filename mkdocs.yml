@@ -55,6 +55,8 @@ nav:
               - UD4.3 · Comunicación entre contenedores: si/ud4/ejercicios/ud4_3.md
       - "UD5 · Virtualización e instalación de sistemas operativos":
           - Contenidos: si/ud5/index.md
+          - Ejercicios:
+              - "Actividad de ejemplo": si/ud5/materiales/m-b7792c4234854de0a7c5f04e19fdc03e.md
 
   - PMDM:
       - Portada: pmdm/index.md

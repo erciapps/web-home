@@ -396,7 +396,19 @@
       {
         "code": "UD5",
         "id": "u5",
-        "items": [],
+        "items": [
+          {
+            "code": "",
+            "id": "b7792c42-3485-4de0-a7c5-f04e19fdc03e",
+            "kind": "Actividad",
+            "meta": "",
+            "pageTitle": "Actividad de ejemplo",
+            "path": "docs/si/ud5/materiales/m-b7792c4234854de0a7c5f04e19fdc03e.md",
+            "summary": "Esto es una actividad de ejemplo",
+            "title": "Actividad de ejemplo",
+            "url": "https://erciapps.es/si/ud5/materiales/m-b7792c4234854de0a7c5f04e19fdc03e/"
+          }
+        ],
         "live": true,
         "path": "docs/si/ud5/index.md",
         "ra": "RA2",
@@ -477,7 +489,8 @@
     "docs/si/ud4/ejercicios/ud4_2.md": "daaf602cfd80954611f3289c46df62ede9d461d5",
     "docs/si/ud4/ejercicios/ud4_3.md": "c0b4ca8aed8cc76559c83fc5e7e80f1402704d84",
     "docs/si/ud4/index.md": "5bbf73420bfeb246c7f606d5fa045a2807fda764",
-    "docs/si/ud5/index.md": "ac032c78733467d685847a709b9315af2e985f19",
-    "mkdocs.yml": "0750513dea05edc49388758ba3a974e0cb9ee6d3"
+    "docs/si/ud5/index.md": "124aaff38246b3ca213341f9bb9d238e0b5febea",
+    "docs/si/ud5/materiales/m-b7792c4234854de0a7c5f04e19fdc03e.md": "ebd4a91764dc974566eec396a853b21b9d7d3221",
+    "mkdocs.yml": "227fafb0992b7421ae160e0e894530d05987e9e4"
   }
 }
