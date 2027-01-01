@@ -1,0 +1,482 @@
+{
+  "module": {
+    "grade": "1.º DAM",
+    "id": "si",
+    "title": "Sistemas Informáticos",
+    "units": [
+      {
+        "code": "UD1",
+        "id": "u1",
+        "items": [
+          {
+            "code": "ENTREGABLE UD1",
+            "id": "m0",
+            "kind": "Entregable",
+            "meta": "RA4 · CE 4.e",
+            "pageTitle": "Entregable UD1 · Gestor de archivos con Bash",
+            "path": "docs/si/ud1/ejercicios/entregable_ud1.md",
+            "summary": "Actividad individual: crea una estructura y procesa instrucciones COPY y MOVE desde un fichero.",
+            "title": "Gestor de archivos con Bash · 45 minutos",
+            "url": "https://erciapps.es/si/ud1/ejercicios/entregable_ud1/"
+          },
+          {
+            "code": "ENTREGABLE 2 UD1",
+            "id": "m1",
+            "kind": "Entregable",
+            "meta": "Bash · sed · grep · tail",
+            "pageTitle": "Entregable 2 UD1 · Preparar y comprobar una entrega",
+            "path": "docs/si/ud1/ejercicios/entregable_ud1_2.md",
+            "summary": "Actividad individual con Bash: estructura desde un TXT, operaciones con archivos, registro y comprobación automática de la entrega.",
+            "title": "Preparar y comprobar una entrega · 60 minutos",
+            "url": "https://erciapps.es/si/ud1/ejercicios/entregable_ud1_2/"
+          },
+          {
+            "code": "UD1.2",
+            "id": "m2",
+            "kind": "Actividad",
+            "meta": "mkdir · tree",
+            "pageTitle": "UD1.2 · Creación de directorios con Bash",
+            "path": "docs/si/ud1/ejercicios/ud1_2.md",
+            "summary": "Crea una estructura mediante scripts y comprueba el resultado.",
+            "title": "Creación de directorios con Bash",
+            "url": "https://erciapps.es/si/ud1/ejercicios/ud1_2/"
+          },
+          {
+            "code": "UD1.3",
+            "id": "m3",
+            "kind": "Actividad",
+            "meta": "Rutas · tree",
+            "pageTitle": "UD1.3 · Rutas absolutas y relativas",
+            "path": "docs/si/ud1/ejercicios/ud1_3.md",
+            "summary": "Practica el acceso a archivos y carpetas utilizando ambos tipos de rutas.",
+            "title": "Rutas absolutas y relativas",
+            "url": "https://erciapps.es/si/ud1/ejercicios/ud1_3/"
+          },
+          {
+            "code": "UD1.4",
+            "id": "m4",
+            "kind": "Actividad",
+            "meta": "Bash · funciones",
+            "pageTitle": "UD1.4 · Scripts y gestión de estructuras",
+            "path": "docs/si/ud1/ejercicios/ud1_4.md",
+            "summary": "Menús, funciones, copias, movimientos y borrado.",
+            "title": "Scripts y gestión de estructuras",
+            "url": "https://erciapps.es/si/ud1/ejercicios/ud1_4/"
+          },
+          {
+            "code": "UD1.5",
+            "id": "m5",
+            "kind": "Actividad",
+            "meta": "sed · ficheros",
+            "pageTitle": "UD1.5 · Edición de ficheros con `sed`",
+            "path": "docs/si/ud1/ejercicios/ud1_5.md",
+            "summary": "Consulta, modifica y elimina líneas de un fichero.",
+            "title": "Edición de ficheros con sed",
+            "url": "https://erciapps.es/si/ud1/ejercicios/ud1_5/"
+          },
+          {
+            "code": "UD1.6",
+            "id": "m6",
+            "kind": "Actividad",
+            "meta": "Bash · sed",
+            "pageTitle": "UD1.6 · Cuestionario con Bash y `sed`",
+            "path": "docs/si/ud1/ejercicios/ud1_6.md",
+            "summary": "Lee preguntas y respuestas desde ficheros y crea un cuestionario.",
+            "title": "Cuestionario con Bash y sed",
+            "url": "https://erciapps.es/si/ud1/ejercicios/ud1_6/"
+          },
+          {
+            "code": "UD1.7",
+            "id": "m7",
+            "kind": "Actividad",
+            "meta": "IFS · arrays",
+            "pageTitle": "UD1.7 · Generación de estructuras desde un fichero de instrucciones",
+            "path": "docs/si/ud1/ejercicios/ud1_7.md",
+            "summary": "Interpreta operaciones y rutas separadas por punto y coma mediante arrays.",
+            "title": "Generación de estructuras desde un fichero de instrucciones",
+            "url": "https://erciapps.es/si/ud1/ejercicios/ud1_7/"
+          },
+          {
+            "code": "UD1.8",
+            "id": "m8",
+            "kind": "Actividad",
+            "meta": "cp · mv · find",
+            "pageTitle": "UD1.8 · Gestión automatizada de archivos y directorios",
+            "path": "docs/si/ud1/ejercicios/ud1_8.md",
+            "summary": "Interpreta tres campos para copiar, mover y buscar con find.",
+            "title": "Gestión automatizada de archivos y directorios",
+            "url": "https://erciapps.es/si/ud1/ejercicios/ud1_8/"
+          },
+          {
+            "code": "UD1.9",
+            "id": "m9",
+            "kind": "Actividad",
+            "meta": "grep · wc · find",
+            "pageTitle": "UD1.9 · Validador automático de entregas",
+            "path": "docs/si/ud1/ejercicios/ud1_9.md",
+            "summary": "Comprueba requisitos de archivos y directorios y genera un informe.",
+            "title": "Validador automático de entregas",
+            "url": "https://erciapps.es/si/ud1/ejercicios/ud1_9/"
+          }
+        ],
+        "live": true,
+        "path": "docs/si/ud1/index.md",
+        "ra": "RA4, RA3",
+        "summary": "Terminal, comandos básicos y gestión de paquetes.",
+        "title": "Introducción al entorno Linux",
+        "url": "https://erciapps.es/si/ud1/"
+      },
+      {
+        "code": "UD2",
+        "id": "u2",
+        "items": [
+          {
+            "code": "UD2.1",
+            "id": "m11",
+            "kind": "Actividad",
+            "meta": "chmod · chown · ls · stat",
+            "pageTitle": "UD2.1 · Permisos y propietarios en Linux",
+            "path": "docs/si/ud2/ejercicios/ud2_1.md",
+            "summary": "Interpreta y modifica los permisos de archivos y directorios con chmod, comprueba sus efectos y practica chown de forma controlada.",
+            "title": "Permisos y propietarios en Linux",
+            "url": "https://erciapps.es/si/ud2/ejercicios/ud2_1/"
+          },
+          {
+            "code": "UD2.2",
+            "id": "m12",
+            "kind": "Actividad",
+            "meta": "useradd · groupadd · chpasswd",
+            "pageTitle": "UD2.2 · Crear usuarios y grupos desde un TXT",
+            "path": "docs/si/ud2/ejercicios/ud2_2.md",
+            "summary": "Lee usuarios, grupos, contraseñas y shells mediante Bash. Comprueba las cuentas y realiza pruebas de acceso por grupo.",
+            "title": "Crear usuarios y grupos desde un TXT",
+            "url": "https://erciapps.es/si/ud2/ejercicios/ud2_2/"
+          },
+          {
+            "code": "UD2.3",
+            "id": "m13",
+            "kind": "Actividad",
+            "meta": "ps · top · htop · kill · pkill",
+            "pageTitle": "UD2.3 · Procesos en Linux con Bash y Python",
+            "path": "docs/si/ud2/ejercicios/ud2_3.md",
+            "summary": "Consulta procesos, trabaja con PID, ejecuta un script Python y aprende a detener tus propios procesos.",
+            "title": "Procesos con Bash y Python",
+            "url": "https://erciapps.es/si/ud2/ejercicios/ud2_3/"
+          },
+          {
+            "code": "UD2.4",
+            "id": "m14",
+            "kind": "Actividad",
+            "meta": "Flask · HTML · subprocess · systemd",
+            "pageTitle": "UD2.4 · Flask: primera web, botones y comandos Linux",
+            "path": "docs/si/ud2/ejercicios/ud2_4.md",
+            "summary": "Crea una web Flask con botones que consultan comandos Linux y descubre cómo gestionar un servicio con systemd.",
+            "title": "Flask, HTML y servicios",
+            "url": "https://erciapps.es/si/ud2/ejercicios/ud2_4/"
+          },
+          {
+            "code": "UD2.5",
+            "id": "m15",
+            "kind": "Actividad",
+            "meta": "pgrep · kill · Flask · POST",
+            "pageTitle": "UD2.5 · Gestor de procesos Linux con Flask y Bash",
+            "path": "docs/si/ud2/ejercicios/ud2_5.md",
+            "summary": "Inicia, consulta y detén procesos de prueba con scripts Bash desde un formulario web.",
+            "title": "Gestor de procesos Linux con Flask",
+            "url": "https://erciapps.es/si/ud2/ejercicios/ud2_5/"
+          },
+          {
+            "code": "UD2.6",
+            "id": "m16",
+            "kind": "Actividad",
+            "meta": "cron · crontab · python-crontab",
+            "pageTitle": "UD2.6 · Programación de tareas con Cron y Flask",
+            "path": "docs/si/ud2/ejercicios/ud2_6.md",
+            "summary": "Programa un script con crontab y crea una web para configurar, consultar y eliminar la tarea.",
+            "title": "Programación de tareas con Cron y Flask",
+            "url": "https://erciapps.es/si/ud2/ejercicios/ud2_6/"
+          },
+          {
+            "code": "UD2.7",
+            "id": "m17",
+            "kind": "Actividad",
+            "meta": "Git · venv · Flask · systemctl",
+            "pageTitle": "UD2.7 · Preparación de Debian y servicios con systemd",
+            "path": "docs/si/ud2/ejercicios/ud2_7.md",
+            "summary": "Configura Git y Python en tu Debian, prepara el repositorio y ejecuta una aplicación Flask como servicio.",
+            "title": "Preparación de Debian y servicios con systemd",
+            "url": "https://erciapps.es/si/ud2/ejercicios/ud2_7/"
+          },
+          {
+            "code": "UD2.8",
+            "id": "m18",
+            "kind": "Actividad",
+            "meta": "systemctl · ss · sshd · PostgreSQL",
+            "pageTitle": "UD2.8 · Administración de servicios: PostgreSQL, pgAdmin y SSH",
+            "path": "docs/si/ud2/ejercicios/ud2_8.md",
+            "summary": "Instala y configura servicios reales en Debian, cambia sus puertos y comprueba sus procesos y conexiones.",
+            "title": "Administración de servicios: PostgreSQL, pgAdmin y SSH",
+            "url": "https://erciapps.es/si/ud2/ejercicios/ud2_8/"
+          },
+          {
+            "code": "UD2.9",
+            "id": "m19",
+            "kind": "Actividad",
+            "meta": "Bash · systemd · Flask · journald",
+            "pageTitle": "UD2.9 · Servicio de copia de seguridad de PostgreSQL con Flask",
+            "path": "docs/si/ud2/ejercicios/ud2_9.md",
+            "summary": "Crea un servicio oneshot que ejecute un script Bash y descarga la copia desde Flask. Consulta los registros con journalctl.",
+            "title": "Servicio de copia de seguridad PostgreSQL con Flask",
+            "url": "https://erciapps.es/si/ud2/ejercicios/ud2_9/"
+          },
+          {
+            "code": "Tarea 1",
+            "id": "m20",
+            "kind": "Tarea",
+            "meta": "Tipo examen",
+            "pageTitle": "Tarea UD2.01 · Panel de mantenimiento",
+            "path": "docs/si/ud2/tareas/tarea_01.md",
+            "summary": "",
+            "title": "Panel de mantenimiento",
+            "url": "https://erciapps.es/si/ud2/tareas/tarea_01/"
+          },
+          {
+            "code": "Tarea 2",
+            "id": "m21",
+            "kind": "Tarea",
+            "meta": "Tipo examen",
+            "pageTitle": "Tarea UD2.02 · Panel de almacenamiento",
+            "path": "docs/si/ud2/tareas/tarea_02.md",
+            "summary": "",
+            "title": "Panel de almacenamiento",
+            "url": "https://erciapps.es/si/ud2/tareas/tarea_02/"
+          },
+          {
+            "code": "Tarea 3",
+            "id": "m22",
+            "kind": "Tarea",
+            "meta": "Tipo examen",
+            "pageTitle": "Tarea UD2.03 · Panel de actividad del sistema",
+            "path": "docs/si/ud2/tareas/tarea_03.md",
+            "summary": "",
+            "title": "Panel de actividad del sistema",
+            "url": "https://erciapps.es/si/ud2/tareas/tarea_03/"
+          }
+        ],
+        "live": true,
+        "path": "docs/si/ud2/index.md",
+        "ra": "RA4",
+        "summary": "Permisos y grupos, ps, top, htop, kill y pkill. Primer servidor Flask con botones HTML, comandos Python y una introducción a systemd.",
+        "title": "Usuarios, permisos, procesos y servicios",
+        "url": "https://erciapps.es/si/ud2/"
+      },
+      {
+        "code": "UD3",
+        "id": "u3",
+        "items": [
+          {
+            "code": "UD3.1",
+            "id": "m23",
+            "kind": "Actividad",
+            "meta": "GNS3 · VPCS · IPv4 · ping · ARP",
+            "pageTitle": "UD3.1 · Creación de una red local con GNS3",
+            "path": "docs/si/ud3/ejercicios/ud3_1.md",
+            "summary": "Conecta tres ordenadores a un switch, configura direcciones IP personalizadas, comprueba la comunicación y descubre ARP y la tabla MAC.",
+            "title": "Creación de una red local con GNS3",
+            "url": "https://erciapps.es/si/ud3/ejercicios/ud3_1/"
+          },
+          {
+            "code": "UD3.2",
+            "id": "m24",
+            "kind": "Actividad",
+            "meta": "GNS3 · MikroTik · DHCP · Webterm · ARP",
+            "pageTitle": "UD3.2 · Configuración de un router MikroTik, DHCP y acceso a Internet",
+            "path": "docs/si/ud3/ejercicios/ud3_2.md",
+            "summary": "Amplía tu LAN con un router MikroTik, configura DHCP desde WinBox y compara tablas ARP.",
+            "title": "MikroTik, DHCP, Webterm y acceso a Internet",
+            "url": "https://erciapps.es/si/ud3/ejercicios/ud3_2/"
+          },
+          {
+            "code": "UD3.3",
+            "id": "m25",
+            "kind": "Actividad",
+            "meta": "GNS3 · MikroTik · WinBox · Bridge · MAC",
+            "pageTitle": "UD3.3 · Administración de un switch MikroTik RouterOS",
+            "path": "docs/si/ud3/ejercicios/ud3_3.md",
+            "summary": "Configura un bridge desde WinBox, consulta la tabla MAC y administra los puertos del switch.",
+            "title": "Administración de un switch MikroTik RouterOS",
+            "url": "https://erciapps.es/si/ud3/ejercicios/ud3_3/"
+          },
+          {
+            "code": "UD3.4",
+            "id": "m26",
+            "kind": "Actividad",
+            "meta": "GNS3 · MikroTik · Rutas · NAT · Nginx",
+            "pageTitle": "UD3.4 · Servidor web y redirección de puertos con MikroTik",
+            "path": "docs/si/ud3/ejercicios/ud3_4.md",
+            "summary": "Interconecta dos LAN, configura rutas estáticas y publica dos servidores Nginx desde WinBox.",
+            "title": "Servidor web y redirección de puertos con MikroTik",
+            "url": "https://erciapps.es/si/ud3/ejercicios/ud3_4/"
+          },
+          {
+            "code": "UD3.5",
+            "id": "m27",
+            "kind": "Actividad",
+            "meta": "GNS3 · MikroTik · WinBox · VLAN · PVID",
+            "pageTitle": "UD3.5 · Segmentación de redes mediante VLAN con MikroTik",
+            "path": "docs/si/ud3/ejercicios/ud3_5.md",
+            "summary": "Crea dos grupos de equipos en un único switch, configura PVID y puertos de acceso desde WinBox y comprueba su aislamiento.",
+            "title": "Segmentación de redes mediante VLAN con MikroTik",
+            "url": "https://erciapps.es/si/ud3/ejercicios/ud3_5/"
+          },
+          {
+            "code": "REPASO UD3",
+            "id": "m28",
+            "kind": "Actividad",
+            "meta": "IPv4 · Rutas · NAT · TCP",
+            "pageTitle": "Ejercicios de redes · Direccionamiento, rutas y redirección de puertos",
+            "path": "docs/si/ud3/ejercicios/redirecciones.md",
+            "summary": "Resuelve ejercicios de direccionamiento, rutas estáticas, acceso a servicios, redirecciones encadenadas y diagnóstico. Incluye cuatro esquemas de red, uno original de los materiales de clase, y tablas para completar.",
+            "title": "Esquemas de red y redirección de puertos",
+            "url": "https://erciapps.es/si/ud3/ejercicios/redirecciones/"
+          }
+        ],
+        "live": true,
+        "path": "docs/si/ud3/index.md",
+        "ra": "RA5",
+        "summary": "Redes TCP/IP, configuración de redes en GNS3, conectividad, SSH y puertos.",
+        "title": "Redes TCP/IP y conectividad",
+        "url": "https://erciapps.es/si/ud3/"
+      },
+      {
+        "code": "UD4",
+        "id": "u4",
+        "items": [
+          {
+            "code": "UD4.1",
+            "id": "m33",
+            "kind": "Actividad",
+            "meta": "Portainer · YAML · Nginx · Puertos",
+            "pageTitle": "UD4.1 · Mi primer servidor web con Docker",
+            "path": "docs/si/ud4/ejercicios/ud4_1.md",
+            "summary": "Crea tu primer stack con Nginx y comprende las imágenes, los servicios y la publicación de puertos.",
+            "title": "Mi primer servidor web con Docker",
+            "url": "https://erciapps.es/si/ud4/ejercicios/ud4_1/"
+          },
+          {
+            "code": "UD4.2",
+            "id": "m34",
+            "kind": "Actividad",
+            "meta": "Docker Compose · Volúmenes · Persistencia",
+            "pageTitle": "UD4.2 · Almacenamiento persistente en Docker",
+            "path": "docs/si/ud4/ejercicios/ud4_2.md",
+            "summary": "Personaliza un servidor web y comprueba que su contenido se conserva cuando se recrea el contenedor.",
+            "title": "Almacenamiento persistente",
+            "url": "https://erciapps.es/si/ud4/ejercicios/ud4_2/"
+          },
+          {
+            "code": "UD4.3",
+            "id": "m35",
+            "kind": "Actividad",
+            "meta": "PostgreSQL · Adminer · Redes · Variables",
+            "pageTitle": "UD4.3 · Despliegue de una aplicación con base de datos",
+            "path": "docs/si/ud4/ejercicios/ud4_3.md",
+            "summary": "Despliega PostgreSQL y Adminer en un mismo stack y conecta los servicios a través de una red Docker.",
+            "title": "Comunicación entre contenedores",
+            "url": "https://erciapps.es/si/ud4/ejercicios/ud4_3/"
+          }
+        ],
+        "live": true,
+        "path": "docs/si/ud4/index.md",
+        "ra": "RA4, RA5, RA6",
+        "summary": "Stacks en Portainer, servicios, puertos, volúmenes y comunicación entre contenedores.",
+        "title": "Docker y Docker Compose",
+        "url": "https://erciapps.es/si/ud4/"
+      },
+      {
+        "code": "UD5",
+        "id": "u5",
+        "items": [],
+        "live": false,
+        "path": "docs/si/ud5/index.md",
+        "ra": "RA2",
+        "summary": "Virtualización e instalación de sistemas operativos.",
+        "title": "Virtualización e instalación",
+        "url": "https://erciapps.es/si/ud5/"
+      },
+      {
+        "code": "UD6",
+        "id": "u6",
+        "items": [],
+        "live": false,
+        "path": "docs/si/ud6/index.md",
+        "ra": "RA1",
+        "summary": "Componentes hardware, periféricos, redes físicas, diagnóstico y benchmark.",
+        "title": "Hardware y diagnóstico",
+        "url": "https://erciapps.es/si/ud6/"
+      },
+      {
+        "code": "UD7",
+        "id": "u7",
+        "items": [],
+        "live": false,
+        "path": "docs/si/ud7/index.md",
+        "ra": "RA3",
+        "summary": "Sistemas de archivos, particiones, copias y recuperación.",
+        "title": "Gestión de la información",
+        "url": "https://erciapps.es/si/ud7/"
+      },
+      {
+        "code": "UD8",
+        "id": "u8",
+        "items": [],
+        "live": false,
+        "path": "docs/si/ud8/index.md",
+        "ra": "RA7",
+        "summary": "Documentación técnica y aplicaciones informáticas de propósito general.",
+        "title": "Documentación técnica",
+        "url": "https://erciapps.es/si/ud8/"
+      }
+    ]
+  },
+  "schema": "ercistudio/si/3",
+  "sources": {
+    "docs/si/index.md": "91d35165a192dd2cc7ffabdfc9fda250fe425b85",
+    "docs/si/ud1/ejercicios/entregable_ud1.md": "2c64ba6d528e53d0f256bf36aa8ed27d9122ea06",
+    "docs/si/ud1/ejercicios/entregable_ud1_2.md": "8da3d607b9cc5d2b175a7c137519b25f8a1a2805",
+    "docs/si/ud1/ejercicios/ud1_2.md": "5e2a00ca6c463467f92ed04af1864f606a883b69",
+    "docs/si/ud1/ejercicios/ud1_3.md": "082552c9dcfcf83ecd8f8b98ea0c5be9d67d2f53",
+    "docs/si/ud1/ejercicios/ud1_4.md": "555f3e23c76ebd4ed8f0f3185e65b37596f638e6",
+    "docs/si/ud1/ejercicios/ud1_5.md": "a2091ab746fc68a71fa4ea89131c1f2f007ac301",
+    "docs/si/ud1/ejercicios/ud1_6.md": "f7e28b7550bb2030e688dc8e4580999094b4c42d",
+    "docs/si/ud1/ejercicios/ud1_7.md": "bf52ac4fe1fe2134a372ce661d0d316ef366bf11",
+    "docs/si/ud1/ejercicios/ud1_8.md": "ce2b2884021deadec751922d7eef6b7688789d7c",
+    "docs/si/ud1/ejercicios/ud1_9.md": "9ebae8ea5f1bb125eccb5a4994531df5e80384ab",
+    "docs/si/ud1/index.md": "20f876bb7eb38e7af439a741a058d3e856b7cec6",
+    "docs/si/ud2/ejercicios/ud2_1.md": "32460aec8cd139a5a1aaccb367ffc9b223c361e5",
+    "docs/si/ud2/ejercicios/ud2_2.md": "d2d31863a390f1fcc9b5dc6b677c6ad30716a0bc",
+    "docs/si/ud2/ejercicios/ud2_3.md": "95ae43d10a54ff2376617b5a71b5955bb2ee1463",
+    "docs/si/ud2/ejercicios/ud2_4.md": "8ddc8ebc065d2ffbf24e798187845d76593f2524",
+    "docs/si/ud2/ejercicios/ud2_5.md": "e01601aa7e1681a7dcb5a56b411f7ad30ed544a0",
+    "docs/si/ud2/ejercicios/ud2_6.md": "4971de63a54bb518277a738bdb2e5d0c5ca8db86",
+    "docs/si/ud2/ejercicios/ud2_7.md": "c3e7079422a1b8818c2c5f4eea3103bc54bff647",
+    "docs/si/ud2/ejercicios/ud2_8.md": "06a2b16bf82048e3c8cd1e97a4c2aeb071498efb",
+    "docs/si/ud2/ejercicios/ud2_9.md": "222775fdba24af75fe1a5bc4bf7d20b73d5730eb",
+    "docs/si/ud2/index.md": "6dd9f827f0e2b3bef270f9d26e58dd921c0c7452",
+    "docs/si/ud2/tareas/tarea_01.md": "15babb55a5a1833e6b8e2a8055105617af9c8200",
+    "docs/si/ud2/tareas/tarea_02.md": "7a32a3a8848d717bfe38270b3ab2d0de4baa5441",
+    "docs/si/ud2/tareas/tarea_03.md": "03f64cc74ad219bdeee103dc37424e2a9606c6cd",
+    "docs/si/ud3/ejercicios/redirecciones.md": "305f5cc2f4f961c2d4a21d166d27dccb7c415bb3",
+    "docs/si/ud3/ejercicios/ud3_1.md": "de4cb09203f501e639b2bce7ded62a752bf9b888",
+    "docs/si/ud3/ejercicios/ud3_2.md": "9ecd64a7fb8a9c5adcf76daece90bf9c6554c3a1",
+    "docs/si/ud3/ejercicios/ud3_3.md": "eae539316716329640e6347283b1169a9835640f",
+    "docs/si/ud3/ejercicios/ud3_4.md": "5eaf03c3af50ebf29ea67d8bb32ee81647fcb0d2",
+    "docs/si/ud3/ejercicios/ud3_5.md": "098be845130c9a763594eb93308216830289b71f",
+    "docs/si/ud3/index.md": "850a8abf16de6fd11ef0919cdabac20dfc23062d",
+    "docs/si/ud4/ejercicios/ud4_1.md": "a2b9fa25b75c5d98270e1392de13af8083570563",
+    "docs/si/ud4/ejercicios/ud4_2.md": "daaf602cfd80954611f3289c46df62ede9d461d5",
+    "docs/si/ud4/ejercicios/ud4_3.md": "c0b4ca8aed8cc76559c83fc5e7e80f1402704d84",
+    "docs/si/ud4/index.md": "5bbf73420bfeb246c7f606d5fa045a2807fda764",
+    "mkdocs.yml": "0143d049b6126d1138ce069d85366c7ba34c1a46"
+  }
+}
